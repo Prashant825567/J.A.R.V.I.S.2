@@ -324,9 +324,11 @@ async def transcribe_audio(audio_file: UploadFile = File(...)):
     try:
         audio_content = await audio_file.read()
         
-        transcription = deepgram_client.listen.rest.v("1").transcribe_file(
-            {"buffer": audio_content, "mimetype": audio_file.content_type or "audio/webm"},
-            {"model": "nova-3", "smart_format": True}
+        # Updated Deepgram SDK 5.x syntax
+        transcription = deepgram_client.listen.v1.media.transcribe_file(
+            request=audio_content,
+            model="nova-3",
+            smart_format=True
         )
         
         text = ""
